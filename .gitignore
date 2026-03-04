@@ -1,0 +1,88 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+appsettings.*.json
+!appsettings.json
+appsettings.Development.json
+secrets.json
+credentials.json
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+pgpass
+
+# Build & Dependencies
+bin/
+obj/
+.vs/
+.vscode/
+*.csproj.user
+*.DotSettings.user
+*.sln.user
+
+# NuGet
+.nuget/
+nuget.config
+*.nupkg
+*.snupkg
+packages/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Uploads (optional - store locally only)
+uploads/
+!uploads/.gitkeep
+
+# Logs
+logs/
+*.log
+*.logs
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# OS Files
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Azure
+.cloudparams
+
+# Configuration with sensitive data
+config.json
+config.*.json
+
+# Database backups
+*.backup
+*.sql
+
+# IDE-specific files
+.vscode/settings.json
+.vscode/launch.json
+.vs/slnx.sqlite
+.vs/SQLiteDatabase.db
+
+# Node modules (if using npm)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Python cache (if using any Python scripts)
+__pycache__/
+*.pyc
+
+# Test Results
+TestResults/
+.coverage
