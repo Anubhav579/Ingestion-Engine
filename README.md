@@ -46,25 +46,23 @@ Install .NET: https://dotnet.microsoft.com/download
 cd /Users/anubhavregmi/Desktop/ULM/Builds/Ingestion\ engine
 ```
 
-### 2. Configure Database Connection
+### 2. Configure API Key
 
-Create an `appsettings.json` file in `IngestionEngine.Api/`:
+Edit `IngestionEngine.Api/appsettings.json`:
 
 ```json
 {
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=ingestion_db;Username=postgres;Password=YOUR_PASSWORD"
-  },
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft": "Warning"
-    }
-  }
+  "ApiKey": "your-secret-api-key-here",
+  "Logging": { ... }
 }
 ```
 
-**Note:** Add sensitive credentials to `.env` file instead (see .gitignore)
+**For production:** Move API key to environment variable:
+```bash
+export ASPNETCORE_ApiKey=your-production-key
+```
+
+Then in code, inject from configuration.
 
 ### 3. Restore Dependencies
 ```bash
@@ -105,6 +103,16 @@ http://localhost:5001/swagger
 
 ## API Endpoints
 
+### Authentication
+
+All API endpoints require an **API Key** header:
+
+```
+X-API-Key: test-api-key-change-in-production
+```
+
+**Note:** Swagger UI does not require authentication. API Key is only for programmatic access.
+
 ### POST `/api/upload/upload`
 
 **Upload a CSV file**
@@ -112,9 +120,19 @@ http://localhost:5001/swagger
 **Request:**
 - Method: `POST`
 - Content-Type: `multipart/form-data`
+- Headers:
+  - `X-API-Key: your-api-key` (required for programmatic access)
 - Body:
   - `file` (required): CSV file
   - `description` (optional): File description
+
+**Example with curl:**
+```bash
+curl -X POST \
+  -H "X-API-Key: test-api-key-change-in-production" \
+  -F "file=@grocery_sales.csv" \
+  http://localhost:5001/api/upload/upload
+```
 
 **Response:**
 ```json
